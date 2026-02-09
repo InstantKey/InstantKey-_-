@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>InstantKey</title>
+  <link rel="stylesheet" href="./style.css" />
+  <meta name="color-scheme" content="light dark" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="./logo.png" alt="Logo" class="logo-img" />
+      <div class="brand-text">
+        <div class="title">InstantKey</div>
+        <div class="subtitle">Secure • Local • Encrypted</div>
+      </div>
+    </div>
+    <div class="top-actions">
+      <div id="autolockTimer" class="autolock-timer hidden">
+        🔒 Auto-lock <span id="timerText">--:--</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Buka / Buat Vault</h2>
+        <p class="muted">🛡️ Lindungi informasi berharga Anda. Tetap waspada dengan privasi di sekitar! 👀</p>
+      </div>
+      <div class="grid grid-6">
+        <div class="field span-2">
+          <label>Akun Vault</label>
+          <div class="input-row">
+            <select id="vaultSelect"></select>
+            <button class="icon-btn" id="newVaultBtn" type="button">＋</button>
+          </div>
+        </div>
+        <div class="field span-2">
+          <label>Master Password</label>
+          <div class="input-row">
+            <input id="master" type="password" placeholder="Masukkan master password" />
+            <button class="icon-btn" id="toggleMaster" type="button">👁</button>
+          </div>
+        </div>
+        <div class="field span-2">
+          <label>Nama Kunci Kedua</label>
+          <input id="k2Label" placeholder="Mis: PIN Rahasia" />
+        </div>
+        <div class="field span-2">
+          <label id="k2ValueLabel">Kunci Kedua</label>
+          <div class="input-row">
+            <input id="k2Value" type="password" placeholder="Masukkan kunci kedua" />
+            <button class="icon-btn" id="toggleK2" type="button">👁</button>
+          </div>
+        </div>
+        <div class="actions span-4">
+          <button class="btn primary" id="unlockBtn" type="button">Unlock / Create</button>
+          <button class="btn" id="recoveryBtn" type="button">Forgot Password?</button>
+          <button class="btn" id="lockBtn" type="button" disabled>Lock</button>
+        </div>
+        <div class="field span-4">
+          <label>Status</label>
+          <div id="status" class="status">Terkunci.</div>
+        </div>
+        <div class="field span-2">
+          <label>Auto-lock (menit)</label>
+          <input id="idleMinutes" type="number" min="1" value="5" />
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head"><h2>Tambah Data Akun🔐</h2></div>
+      <div class="grid grid-6">
+        <div class="field span-2"><label>Label</label><input id="label" type="text" /></div>
+        <div class="field span-2"><label>Website</label><input id="site" type="text" /></div>
+        <div class="field span-1"><label>User</label><input id="user" type="text" /></div>
+        <div class="field span-1"><label>Pass</label><input id="pass" type="text" /></div>
+        <div class="actions span-6">
+          <button class="btn" id="genBtn" type="button">Generate</button>
+          <button class="btn primary" id="addBtn" type="button" disabled>Tambah</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Label</th><th>Website</th><th>Username</th><th>Password</th><th>Aksi</th></tr></thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <div id="modalOverlay" class="modal-overlay hidden">
+    <div class="modal-content">
+      <div class="modal-icon">🔑</div>
+      <h3 id="modalTitle">RECOVERY KEY</h3>
+      <div id="modalBody"></div>
+      <div class="modal-footer">
+        <button class="btn primary full-width" id="modalCloseBtn">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
